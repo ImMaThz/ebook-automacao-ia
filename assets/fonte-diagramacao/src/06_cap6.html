@@ -1,0 +1,111 @@
+<section class="chapter">
+<div class="opener">{{art:6}}
+<div class="num">06</div><div class="lbl">CAPÍTULO 06</div>
+<h1>Criando automações sem programar</h1>
+<div class="goals"><b>Neste capítulo</b> você vai entender workflows, triggers, actions, integrações e webhooks, ver como Make, Zapier e n8n organizam esses conceitos e construir, passo a passo, uma automação Google Forms → Google Sheets com notificação de novos registros.</div>
+</div>
+
+<h2>O que é um workflow</h2>
+<p><strong>Workflow</strong> (fluxo de trabalho) é a sequência de etapas que transforma uma entrada em um resultado. Todo processo da sua rotina já é um workflow, mesmo que manual: "cliente pede → anoto → confirmo → produzo → entrego". Automatizar é transformar parte dessas etapas em instruções que um sistema executa sozinho.</p>
+<figure>{{svg:workflow}}<figcaption><b>Figura 6.1</b> — Estrutura típica de um workflow automatizado: um gatilho, um filtro opcional e ações em sequência.</figcaption></figure>
+
+<h2>Triggers e actions</h2>
+<p>O <strong>trigger</strong> (gatilho) é o evento que inicia o fluxo. Ele pode funcionar de dois jeitos, e entender a diferença evita frustração:</p>
+<ul>
+<li><strong>Por consulta (polling):</strong> a plataforma "pergunta" ao aplicativo, de tempos em tempos, se há novidade. Nos planos gratuitos do Zapier e do Make, esse intervalo é de 15 minutos. Ou seja: a automação não é instantânea.</li>
+<li><strong>Instantâneo:</strong> o próprio aplicativo avisa a plataforma no momento em que algo acontece. Na documentação do Zapier, o gatilho "New Form Response" do Google Forms aparece como instantâneo (<em>Instant</em>).</li>
+</ul>
+<p>A <strong>action</strong> (ação) é o que a automação faz em resposta: criar uma linha, enviar um e-mail, gerar um documento, chamar uma IA. Entre o gatilho e as ações podem existir <strong>filtros</strong> (só continua se uma condição for verdadeira) e <strong>caminhos</strong> (se A, faz isto; se B, faz aquilo).</p>
+
+<h2>Integrações e webhooks</h2>
+<p><strong>Integração</strong> é a conexão pronta entre uma plataforma de automação e um aplicativo. Quando você conecta sua conta Google ao Zapier, por exemplo, autoriza o Zapier a ler e escrever em determinados serviços, dentro das permissões que aparecem na tela de autorização.</p>
+<p><strong>API</strong> (<em>Application Programming Interface</em>) é a "porta de serviço" que um aplicativo oferece para que outros programas conversem com ele. As integrações prontas usam APIs por baixo dos panos, para você não precisar lidar com elas.</p>
+<p><strong>Webhook</strong> é um endereço na internet (uma URL) que fica "escutando". Quando um sistema envia dados para essa URL, a automação começa. É a forma de conectar um aplicativo que não tem integração pronta, desde que ele permita enviar avisos para uma URL.</p>
+<figure>{{svg:webhook}}<figcaption><b>Figura 6.2</b> — Webhook: o sistema de origem "empurra" os dados para uma URL, e a plataforma dispara as ações.</figcaption></figure>
+<div class="box warn"><span class="bt">Webhook é como um endereço de entrega</span><p>Quem conhece a URL do seu webhook pode enviar dados para ela. Não publique essa URL em lugares públicos e, se ela vazar, gere uma nova. Webhooks também podem depender do plano: antes de planejar um fluxo com eles, confira na página de preços da plataforma se o recurso está incluído no seu.</p></div>
+
+<h2>Como funciona o Make</h2>
+<p>No Make, cada automação é um <strong>cenário</strong>, montado num quadro visual com <strong>módulos</strong> em forma de círculo, ligados por linhas. O primeiro módulo costuma ser um gatilho (ex.: "Watch Responses", do Google Forms) e os seguintes são ações. Recursos como <strong>roteadores</strong> (dividir o fluxo em caminhos) e <strong>filtros</strong> estão disponíveis já no plano gratuito.</p>
+<p>O consumo é medido em <strong>créditos</strong>: cada ação de módulo consome um. Um cenário com três módulos que roda para 10 respostas por dia pode consumir dezenas de créditos diários, então faça as contas antes de ligar algo que roda com muita frequência.</p>
+
+<h2>Como funciona o Zapier</h2>
+<p>No Zapier, cada automação é um <strong>Zap</strong>: um gatilho seguido de ações, montados em lista vertical. Cada ação executada com sucesso consome uma <strong>tarefa</strong>. O plano Free permite Zaps de dois passos (um gatilho e uma ação) e 100 tarefas por mês, um bom tamanho para aprender e para automações de baixo volume. O Zapier oferece modelos prontos e um assistente (Copilot) que monta Zaps a partir de uma descrição em texto.</p>
+
+<h2>Introdução ao n8n</h2>
+<p>No n8n, a automação é um <strong>workflow</strong> formado por <strong>nós</strong> (<em>nodes</em>). A lógica é a mesma das outras plataformas, mas o n8n dá mais controle técnico: você pode instalá-lo no próprio computador ou servidor, o que mantém os dados no seu ambiente. Em troca, você fica responsável por instalação, atualizações, segurança e backup. <span class="fact-tag r">RECOMENDAÇÃO</span> Para iniciantes, o caminho mais tranquilo é aprender os conceitos no Zapier ou no Make e experimentar o n8n depois, quando sentir necessidade de mais controle.</p>
+
+<table>
+<thead><tr><th style="width:18%">Conceito</th><th>Make</th><th>Zapier</th><th>n8n</th></tr></thead>
+<tbody>
+<tr><td><b>Automação</b></td><td>Cenário</td><td>Zap</td><td>Workflow</td></tr>
+<tr><td><b>Cada etapa</b></td><td>Módulo</td><td>Step (passo)</td><td>Node (nó)</td></tr>
+<tr><td><b>Unidade de consumo</b></td><td>Crédito</td><td>Tarefa (task)</td><td>Execução (na nuvem); sem cota de licença na versão comunitária</td></tr>
+<tr><td><b>Ramificação</b></td><td>Router</td><td>Paths (planos pagos)</td><td>Nós IF / Switch</td></tr>
+</tbody></table>
+<p class="cap">Tabela 6.1 — Os mesmos conceitos com nomes diferentes.</p>
+
+<h2>Tutorial: Google Forms → Google Sheets com notificação</h2>
+<p><strong>Objetivo:</strong> cada vez que alguém preencher um formulário, os dados devem ir para uma planilha e você deve ser avisado por e-mail. O tutorial está dividido em três níveis. O <b>Nível 1</b> resolve o problema só com recursos nativos e gratuitos. O <b>Nível 2</b> envia um e-mail com todos os dados da resposta, ainda gratuito, usando um pequeno script pronto para copiar e colar. O <b>Nível 3</b> mostra a mesma ideia em uma plataforma de automação.</p>
+<figure>{{svg:forms}}<figcaption><b>Figura 6.3</b> — O fluxo que vamos construir.</figcaption></figure>
+
+<h3>Nível 1 — Só recursos nativos (gratuito, sem código)</h3>
+<ol class="steps">
+<li><b class="st">Crie o formulário.</b>Acesse forms.google.com › Formulário em branco. Dê o título "Cadastro de interessados" e crie as perguntas: Nome (resposta curta, obrigatória), E-mail (resposta curta, com validação de e-mail), Interesse (múltipla escolha: Curso A, Curso B, Outro) e Mensagem (parágrafo, opcional).</li>
+<li><b class="st">Vincule a uma planilha.</b>Na aba <i>Respostas</i>, clique em "Vincular ao Planilhas" (ou no menu de três pontos › "Selecionar destino das respostas") e escolha "Criar uma nova planilha". O Google cria a planilha e passa a gravar cada envio numa nova linha, com data e hora na primeira coluna.</li>
+<li><b class="st">Ative o aviso por e-mail.</b>Ainda em <i>Respostas</i>, abra o menu de três pontos e marque "Receber notificações por e-mail sobre novas respostas". O aviso chega no e-mail da conta dona do formulário.</li>
+<li><b class="st">Teste.</b>Clique em "Visualizar" (ícone de olho), preencha o formulário com dados fictícios e envie. Confira: (a) a nova linha na planilha; (b) o e-mail de notificação.</li>
+<li><b class="st">Prepare a planilha para o trabalho.</b>Na planilha, crie uma coluna à direita chamada "Status" (Novo, Em contato, Concluído) usando <i>Inserir › Menu suspenso</i>. Congele a primeira linha em <i>Ver › Congelar › 1 linha</i>.</li>
+</ol>
+<div class="box tip"><span class="bt">Por que a coluna Status fica à direita</span><p>O formulário grava as respostas nas primeiras colunas. Colunas extras criadas à direita não atrapalham o recebimento e permitem que você trabalhe os registros. Não renomeie nem apague as colunas que o formulário criou: isso pode bagunçar o vínculo.</p></div>
+<p><strong>Limitação do Nível 1:</strong> o e-mail nativo apenas avisa que chegou uma resposta; você precisa abrir a planilha para ver o conteúdo. Se isso basta, pare aqui. Se você quer os dados no próprio e-mail, siga para o Nível 2.</p>
+
+<h3>Nível 2 — E-mail com os dados da resposta (gratuito, script pronto)</h3>
+<p>O Google Apps Script é a ferramenta de automação embutida no Google Workspace. Aqui você não vai programar, apenas colar um código curto e configurar um acionador (gatilho).</p>
+<ol class="steps">
+<li><b class="st">Abra o editor.</b>Na planilha de respostas, vá em <i>Extensões › Apps Script</i>. Apague o conteúdo do editor.</li>
+<li><b class="st">Cole o código abaixo</b> e troque o e-mail de destino pelo seu. Clique no ícone de disquete para salvar.</li>
+</ol>
+<pre class="code"><span class="c">// Envia um e-mail com todos os campos de cada nova resposta do formulário.</span>
+function notificarNovaResposta(e) {
+  const destino = 'seuemail@exemplo.com';   <span class="c">// troque pelo seu e-mail</span>
+  const dados = e.namedValues;               <span class="c">// { 'Nome': ['Ana'], 'E-mail': [...], ... }</span>
+  let corpo = 'Nova resposta recebida:\n\n';
+  for (const campo in dados) {
+    corpo += campo + ': ' + dados[campo].join(', ') + '\n';
+  }
+  corpo += '\nAbrir planilha: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl();
+  MailApp.sendEmail(destino, 'Novo registro: Cadastro de interessados', corpo);
+}</pre>
+<ol class="steps" start="3" style="counter-reset:s 2">
+<li><b class="st">Crie o acionador.</b>No menu lateral do editor, clique em <i>Acionadores</i> (ícone de relógio) › "Adicionar acionador". Escolha a função <code>notificarNovaResposta</code>, origem do evento "Da planilha" e tipo de evento "Ao enviar o formulário". Salve.</li>
+<li><b class="st">Autorize.</b>O Google pedirá permissão para o script ler a planilha e enviar e-mails em seu nome. Como o script é seu e não passou por verificação do Google, pode aparecer o aviso "O Google não verificou este app"; para scripts que você mesmo criou, clique em "Avançado" e prossiga. <b>Nunca</b> faça isso com scripts de origem desconhecida.</li>
+<li><b class="st">Teste.</b>Envie uma nova resposta pelo formulário. Em até alguns instantes, deve chegar um e-mail listando cada pergunta e resposta. Se não chegar, abra <i>Execuções</i> no editor para ver o erro.</li>
+</ol>
+<div class="box warn"><span class="bt">Limites e cuidados do Nível 2</span><ul>
+<li>Em contas pessoais do Google, o Apps Script permite enviar e-mails para até 100 destinatários por dia (cota oficial, sujeita a mudança). Para um formulário de baixo volume, é suficiente.</li>
+<li>Não use o botão "Executar" diretamente nessa função: sem uma resposta real, a variável <code>e</code> fica vazia e o script dá erro. Teste sempre enviando o formulário.</li>
+<li>O e-mail contém os dados da pessoa. Envie apenas para quem precisa ver (LGPD, Capítulo 9).</li></ul></div>
+
+<h3>Nível 3 — A mesma automação no Zapier ou no Make</h3>
+<p>Use uma plataforma de automação quando quiser enviar os dados para outros destinos (outro app, um canal da equipe, uma etapa de IA) sem mexer em script.</p>
+<p><strong>No Zapier (plano Free, Zap de 2 passos):</strong></p>
+<ol class="steps">
+<li><b class="st">Crie um Zap</b> e escolha o gatilho Google Forms › "New Form Response". Conecte sua conta Google e selecione o formulário. A documentação do Zapier informa que as respostas precisam estar vinculadas a uma planilha do Google Sheets para a integração funcionar (o Nível 1 já fez isso).</li>
+<li><b class="st">Teste o gatilho</b> para carregar uma resposta de exemplo.</li>
+<li><b class="st">Adicione a ação</b> de envio de e-mail (por exemplo, Gmail › "Send Email"), montando o corpo com os campos da resposta. Antes de escolher, confira se o app aparece com a etiqueta "Premium": apps premium não estão incluídos no plano Free.</li>
+<li><b class="st">Publique o Zap</b> e envie uma resposta de teste. Cada envio consome uma tarefa do limite mensal.</li>
+</ol>
+<p><strong>No Make:</strong> o caminho equivalente é um cenário com o módulo Google Forms › "Watch Responses" seguido de um módulo de e-mail. O próprio Make mantém um modelo pronto chamado "Watch Google Forms responses and add new entries to Google Sheets". No plano gratuito, o cenário verifica novidades com intervalo mínimo de 15 minutos. A documentação do Make também descreve, em alguns casos, a criação de credenciais próprias no Google Cloud para conectar o Google Forms, o que torna essa opção menos simples para iniciantes.</p>
+
+<table>
+<thead><tr><th style="width:22%">Abordagem</th><th>Custo</th><th>Rapidez do aviso</th><th>Conteúdo do aviso</th><th>Complexidade</th></tr></thead>
+<tbody>
+<tr><td><b>Nível 1 · Nativo</b></td><td>Gratuito</td><td>Envio automático do Google</td><td>Só o aviso</td><td>Muito baixa</td></tr>
+<tr><td><b>Nível 2 · Apps Script</b></td><td>Gratuito (com cotas)</td><td>Ao enviar o formulário</td><td>Todos os campos</td><td>Baixa (copiar e colar)</td></tr>
+<tr><td><b>Nível 3 · Zapier</b></td><td>Free: 100 tarefas/mês</td><td>Gatilho instantâneo, segundo a documentação</td><td>Personalizável</td><td>Baixa</td></tr>
+<tr><td><b>Nível 3 · Make</b></td><td>Free: 1.000 créditos/mês</td><td>Intervalo mínimo de 15 min no Free</td><td>Personalizável</td><td>Média</td></tr>
+</tbody></table>
+<p class="cap">Tabela 6.2 — Comparação das abordagens do tutorial.</p>
+
+<div class="box ex"><span class="bt">Exercício 6 — Faça e quebre</span><p>Construa o Nível 1 e o Nível 2. Depois, provoque erros de propósito: envie o formulário com um campo opcional vazio, renomeie uma pergunta e envie de novo, mude o e-mail de destino para um endereço inválido. Observe o que acontece e anote como cada erro aparece. Saber como a automação falha é tão importante quanto fazê-la funcionar.</p></div>
+</section>

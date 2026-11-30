@@ -1,0 +1,111 @@
+<section class="chapter">
+<div class="opener">{{art:4}}
+<div class="num">04</div><div class="lbl">CAPÍTULO 04</div>
+<h1>Engenharia de prompts para automação</h1>
+<div class="goals"><b>Neste capítulo</b> você vai aprender a escrever instruções claras para a IA usando um modelo de quatro blocos, comparar prompts ruins e bons, pedir respostas estruturadas que podem alimentar uma planilha e revisar o resultado de forma sistemática.</div>
+</div>
+
+<h2>O que é um prompt</h2>
+<p><strong>Prompt</strong> é a instrução que você dá para a IA: o texto da pergunta, do pedido, mais qualquer material anexado. <strong>Engenharia de prompts</strong> é o nome (um pouco pomposo) para a habilidade de escrever essas instruções de forma que a IA entenda exatamente o que você quer.</p>
+<p>Uma boa forma de pensar: imagine que você está delegando uma tarefa para uma pessoa muito inteligente que chegou hoje na sua empresa. Ela sabe muita coisa em geral, mas não sabe nada sobre <em>você</em>, seu negócio, seu público e o que você considera um bom resultado. Tudo o que ela precisa saber tem que estar no pedido.</p>
+
+<h2>Contexto, objetivo, tarefa e formato</h2>
+<p>Um prompt eficiente costuma ter quatro blocos, mais um opcional de restrições:</p>
+<figure>{{svg:prompt}}<figcaption><b>Figura 4.1</b> — Anatomia de um prompt eficiente. Nem todo pedido precisa dos cinco blocos, mas pedidos para automação quase sempre precisam.</figcaption></figure>
+<ul>
+<li><strong>Contexto:</strong> quem você é, qual é a situação, quem vai ler o resultado. Ex.: "Tenho uma loja de bolos caseiros e atendo pelo WhatsApp."</li>
+<li><strong>Objetivo:</strong> o resultado que você busca. Ex.: "Quero reduzir o tempo para responder dúvidas repetidas."</li>
+<li><strong>Tarefa:</strong> a ação específica. Ex.: "Escreva 8 respostas-padrão para as perguntas abaixo."</li>
+<li><strong>Formato:</strong> como entregar. Ex.: "Tabela com as colunas Pergunta, Resposta e Quando usar; respostas com no máximo 3 linhas."</li>
+<li><strong>Restrições:</strong> tom, o que evitar e o que fazer se faltar informação. Ex.: "Tom simpático e direto; não invente preços; se faltar informação, escreve [COMPLETAR]."</li>
+</ul>
+
+<h2>Prompts ruins × prompts bons</h2>
+<div class="prompt bad"><span class="pl">✗ Prompt fraco</span>Faz um e-mail cobrando o cliente.</div>
+<p class="comment">A IA não sabe quem é o cliente, quanto ele deve, há quanto tempo, qual o tom adequado nem o que você quer que ele faça. O resultado será genérico e provavelmente precisará ser reescrito.</p>
+<div class="prompt"><span class="pl">✓ Prompt eficiente</span>Contexto: sou designer freelancer. Entreguei um logotipo para a cliente Ana em 10/11 e a fatura de R$ 800 venceu em 20/11, sem pagamento. Ela sempre foi uma boa cliente.
+Objetivo: receber o pagamento sem desgastar a relação.
+Tarefa: escreva um e-mail de lembrete de pagamento.
+Formato: assunto + corpo com no máximo 6 linhas.
+Restrições: tom cordial e profissional, sem ameaças; inclua a data de vencimento e o valor; termine oferecendo enviar a chave Pix novamente.</div>
+<p class="comment">Cada bloco elimina uma dúvida. Repare que os dados sensíveis foram minimizados: aparece só o primeiro nome da cliente, sem CPF, e-mail ou chave Pix. O Capítulo 9 explica por quê.</p>
+
+<h2>Como pedir tarefas estruturadas</h2>
+<p>Para automação, o formato da resposta é tão importante quanto o conteúdo. Se a resposta vai virar linhas numa planilha, peça um formato que você consiga colar diretamente:</p>
+<ul>
+<li><strong>Tabela</strong>, com colunas nomeadas exatamente como na sua planilha.</li>
+<li><strong>Lista separada por ponto e vírgula</strong> (formato CSV), que o Google Sheets reconhece ao colar e usar <i>Dados › Dividir texto em colunas</i>.</li>
+<li><strong>JSON</strong>, um formato de texto organizado em pares "campo: valor", muito usado por plataformas de automação para passar dados entre etapas.</li>
+</ul>
+<p>Outra técnica poderosa é dar <strong>exemplos</strong>. Mostrar uma ou duas entradas com a saída esperada ensina o padrão melhor do que muitas explicações.</p>
+
+<h2>Prompts prontos e comentados</h2>
+<p>Os prompts abaixo são modelos. Substitua o que está entre colchetes pelas suas informações.</p>
+
+<div class="prompt"><span class="pl">Prompt 1 · Extrair dados de mensagens para planilha</span>Contexto: recebo pedidos de clientes por mensagem, escritos de forma livre.
+Tarefa: extraia os dados de cada mensagem abaixo.
+Formato: uma tabela com as colunas Cliente | Produto | Quantidade | Data de entrega | Observações.
+Restrições: use somente o que está escrito. Se um campo não aparecer, escreva "não informado". Não deduza datas.
+
+Mensagens:
+[cole aqui as mensagens]</div>
+<p class="comment"><b>Por que funciona:</b> as colunas coincidem com a planilha de destino e a regra "não informado" impede que a IA preencha lacunas inventando dados, que é o erro mais comum nesse tipo de tarefa.</p>
+
+<div class="prompt"><span class="pl">Prompt 2 · Classificar mensagens de clientes</span>Classifique cada comentário abaixo em UMA categoria: Elogio, Reclamação, Dúvida ou Sugestão. Indique também a urgência (Alta, Média ou Baixa). Considere Alta quando houver problema com pedido já pago.
+Responda em linhas no formato: número;categoria;urgência;motivo em até 8 palavras
+
+Exemplo:
+"O bolo chegou amassado e já paguei" → 1;Reclamação;Alta;produto danificado após pagamento
+
+Comentários:
+[cole aqui]</div>
+<p class="comment"><b>Por que funciona:</b> categorias fechadas evitam respostas criativas demais; o critério de urgência é explícito; o exemplo mostra o padrão; o formato com ponto e vírgula pode ser colado no Sheets e dividido em colunas.</p>
+
+<div class="prompt"><span class="pl">Prompt 3 · Resumo de documento orientado à ação</span>Você vai ler o documento anexado: [tipo de documento, ex.: ata de reunião / edital / contrato].
+Meu objetivo: [ex.: saber o que preciso fazer e até quando].
+Entregue:
+1) Resumo em até 5 linhas.
+2) Tabela "Ação | Responsável | Prazo | Trecho do documento que comprova".
+3) Lista de pontos ambíguos ou que eu devo confirmar.
+Se algo não estiver no documento, não complete com suposições.</div>
+<p class="comment"><b>Por que funciona:</b> a coluna "trecho que comprova" obriga a IA a ancorar cada item no texto e facilita a sua conferência. O item 3 transforma a incerteza em algo visível.</p>
+
+<div class="prompt"><span class="pl">Prompt 4 · Respostas-padrão para atendimento</span>Contexto: [descreva o negócio, público e canal de atendimento].
+Informações oficiais: [horários, formas de pagamento, prazos, política de troca].
+Tarefa: escreva respostas-padrão para as perguntas frequentes listadas abaixo.
+Formato: tabela Pergunta | Resposta (até 3 linhas) | Quando encaminhar para um humano.
+Restrições: use APENAS as informações oficiais acima; se a pergunta exigir algo que não está nelas, a resposta deve dizer que um atendente vai confirmar.
+
+Perguntas: [liste]</div>
+<p class="comment"><b>Por que funciona:</b> separa as "informações oficiais" do resto e define uma saída segura quando falta informação. A coluna de encaminhamento já prepara o fluxo de supervisão humana.</p>
+
+<div class="prompt"><span class="pl">Prompt 5 · Planejar um workflow antes de construir</span>Quero automatizar este processo: [descreva o processo atual passo a passo].
+Ferramentas que tenho: [ex.: Google Forms, Google Sheets, Gmail, plano gratuito do Zapier].
+Monte um plano de automação com:
+- gatilho; ações em ordem; dados que passam de uma etapa para outra;
+- pontos em que um humano deve revisar;
+- o que pode dar errado e como testar.
+Não presuma recursos pagos. Se alguma etapa depender de plano pago, sinalize "verificar plano".</div>
+<p class="comment"><b>Por que funciona:</b> usa a IA como consultora de planejamento, não como executora. O pedido para sinalizar dependências de plano pago evita o erro de projetar algo que sua conta não permite.</p>
+
+<div class="prompt"><span class="pl">Prompt 6 · Revisão crítica do próprio resultado</span>Revise a resposta anterior como um revisor exigente:
+1) Liste afirmações que podem estar incorretas ou que precisam de fonte.
+2) Aponte trechos vagos ou genéricos.
+3) Verifique se todas as restrições do pedido original foram cumpridas.
+Depois, entregue a versão corrigida.</div>
+<p class="comment"><b>Por que funciona:</b> pedir uma autocrítica estruturada costuma revelar falhas que passariam despercebidas. Não substitui a sua checagem, mas reduz o retrabalho.</p>
+
+<h2>Como revisar e melhorar respostas</h2>
+<p>Raramente o primeiro resultado é o final. Trate a conversa como uma série de ajustes curtos e específicos, em vez de reescrever o pedido inteiro:</p>
+<table>
+<thead><tr><th style="width:32%">Problema na resposta</th><th>Ajuste sugerido</th></tr></thead>
+<tbody>
+<tr><td>Ficou longa demais</td><td>"Reduza para no máximo 5 linhas, mantendo prazos e valores."</td></tr>
+<tr><td>Tom inadequado</td><td>"Reescreva num tom mais próximo, como uma conversa de WhatsApp com um cliente antigo."</td></tr>
+<tr><td>Inventou informação</td><td>"O item 3 não está no texto que enviei. Remova tudo o que não estiver no material."</td></tr>
+<tr><td>Formato errado</td><td>"Entregue de novo como tabela com as colunas exatamente nesta ordem: …"</td></tr>
+<tr><td>Genérico</td><td>"Use os dados do meu negócio que passei no início e dê um exemplo concreto para cada item."</td></tr>
+</tbody></table>
+<div class="box tip"><span class="bt">Crie sua biblioteca de prompts</span><p>Quando um prompt funcionar bem, salve-o num documento com: nome, quando usar, o texto com campos entre colchetes e um exemplo de resultado. Em poucas semanas, você terá um kit reutilizável, que também pode ser colado em etapas de IA dentro do Make, do Zapier ou do n8n.</p></div>
+<div class="box ex"><span class="bt">Exercício 4 — Do fraco ao forte</span><p>Pegue um pedido que você faria à IA em uma frase (ex.: "faz um post sobre meu produto"). Reescreva-o com os cinco blocos. Rode as duas versões no mesmo assistente e compare: qual resultado você usaria com menos edições? Salve a versão boa na sua biblioteca.</p></div>
+</section>

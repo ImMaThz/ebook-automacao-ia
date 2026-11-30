@@ -1,0 +1,89 @@
+<section class="chapter">
+<div class="opener">{{art:1}}
+<div class="num">01</div><div class="lbl">CAPÍTULO 01</div>
+<h1>O que é automação inteligente?</h1>
+<div class="goals"><b>Neste capítulo</b> você vai entender o que é automação, como ela muda quando ganha IA, onde ela já aparece no seu dia e como identificar tarefas que valem a pena automatizar.</div>
+</div>
+
+<h2>Automação, sem mistério</h2>
+<p><strong>Automação</strong> é fazer uma tarefa acontecer sozinha a partir de uma condição combinada antes. Você define <em>quando</em> algo deve acontecer e <em>o que</em> deve ser feito; a partir daí, um sistema executa sem que você precise repetir os cliques. O despertador do celular é uma automação: a condição é "às 6h30 de dias úteis" e a ação é "tocar o alarme". O débito automático da conta de luz também: "no dia do vencimento, pagar o valor da fatura".</p>
+<p>Toda automação, da mais simples à mais sofisticada, tem três peças:</p>
+<ul>
+<li><strong>Gatilho</strong> (em inglês, <em>trigger</em>): o evento que dá a largada. Exemplos: chegou um e-mail, alguém respondeu um formulário, deu 8h da manhã.</li>
+<li><strong>Regras ou lógica</strong>: as condições que decidem o caminho. Exemplo: "se o valor for maior que R$ 500, avisar o gerente".</li>
+<li><strong>Ação</strong>: o que o sistema faz. Exemplo: criar uma linha na planilha, enviar uma mensagem, gerar um documento.</li>
+</ul>
+<p>Guarde esses três termos. Eles aparecem em todas as ferramentas deste livro, às vezes com nomes diferentes (o Make chama o fluxo de <em>cenário</em>, o Zapier chama de <em>Zap</em>, o n8n chama de <em>workflow</em>), mas a lógica é sempre a mesma.</p>
+
+<h2>Automação tradicional × automação inteligente</h2>
+<p>A <strong>automação tradicional</strong> funciona com regras fixas e dados bem organizados. Ela é ótima quando a informação chega sempre no mesmo formato: "se o assunto do e-mail contém a palavra <em>boleto</em>, mova para a pasta Financeiro". O problema aparece quando a realidade é bagunçada. Se o cliente escreve "segue a cobrança do mês" sem usar a palavra "boleto", a regra falha.</p>
+<p>A <strong>automação inteligente</strong> combina essas regras com modelos de IA capazes de lidar com linguagem natural, ou seja, texto escrito do jeito que as pessoas escrevem. Em vez de procurar uma palavra exata, a IA lê a mensagem, entende que se trata de uma cobrança, classifica a urgência e pode até redigir um rascunho de resposta. A regra continua existindo, mas agora ela recebe uma informação já interpretada.</p>
+<figure>{{svg:trad_vs_ia}}<figcaption><b>Figura 1.1</b> — Mesmo gatilho, dois caminhos: regra fixa (em cima) e regra apoiada por IA, com revisão humana (embaixo).</figcaption></figure>
+
+<table>
+<thead><tr><th style="width:22%">Critério</th><th>Automação tradicional</th><th>Automação inteligente</th></tr></thead>
+<tbody>
+<tr><td><b>Entrada ideal</b></td><td>Dados estruturados (campos, números, datas)</td><td>Também texto livre, documentos, áudios transcritos</td></tr>
+<tr><td><b>Como decide</b></td><td>Regras explícitas do tipo SE/ENTÃO</td><td>Regras + interpretação feita por um modelo de IA</td></tr>
+<tr><td><b>Previsibilidade</b></td><td>Alta: mesma entrada, mesma saída</td><td>Menor: a IA pode variar e errar</td></tr>
+<tr><td><b>Melhor uso</b></td><td>Copiar dados, avisos, lembretes, cálculos</td><td>Classificar, resumir, redigir, extrair informações de textos</td></tr>
+<tr><td><b>Cuidado principal</b></td><td>Regra mal definida quebra o fluxo</td><td>Respostas incorretas; exige revisão humana em pontos críticos</td></tr>
+</tbody></table>
+
+<h2>O papel da inteligência artificial</h2>
+<p>Neste livro, quando falamos em IA, estamos falando principalmente de <strong>IA generativa</strong>: modelos capazes de gerar texto, imagens ou outros conteúdos a partir de uma instrução. Ferramentas como ChatGPT, Claude e Gemini são exemplos. Dentro de uma automação, a IA costuma ocupar quatro papéis:</p>
+<ol>
+<li><strong>Interpretar:</strong> entender o que um texto quer dizer (é reclamação ou elogio? é pedido ou dúvida?).</li>
+<li><strong>Extrair:</strong> tirar informações específicas de um texto bagunçado (nome, data, valor, produto).</li>
+<li><strong>Transformar:</strong> resumir, traduzir, reescrever em outro tom, converter em tabela.</li>
+<li><strong>Gerar:</strong> criar um rascunho de e-mail, uma legenda, um roteiro de estudos.</li>
+</ol>
+<p>O que a IA <em>não</em> substitui é a responsabilidade pela decisão. Ela é uma colaboradora rápida, mas que às vezes se engana com muita confiança. Por isso, a regra de ouro deste livro é: <strong>a IA prepara, você aprova</strong>, principalmente quando a ação envolve dinheiro, clientes ou dados pessoais.</p>
+
+<h2>Exemplos do cotidiano</h2>
+<p>Você provavelmente já usa automação inteligente sem chamar por esse nome:</p>
+<ul>
+<li>O filtro de spam do seu e-mail decide o que é lixo analisando padrões, não uma lista fixa de palavras.</li>
+<li>Aplicativos de banco categorizam seus gastos ("Alimentação", "Transporte") a partir da descrição da compra.</li>
+<li>Legendas automáticas em vídeos transformam fala em texto.</li>
+<li>Corretores de texto sugerem a próxima palavra enquanto você digita.</li>
+</ul>
+<p>A diferença, agora, é que você mesmo pode montar automações desse tipo para a sua realidade, sem depender de um programador.</p>
+
+<h2>Benefícios e limitações</h2>
+<div class="two">
+<div class="box tip" style="margin:0"><span class="bt">Benefícios reais</span>
+<ul><li>Menos tarefas repetitivas e menos erros de digitação ao copiar dados.</li>
+<li>Respostas e registros mais padronizados.</li>
+<li>Informação centralizada (por exemplo, tudo numa planilha).</li>
+<li>Avisos no momento certo, sem depender da memória.</li>
+<li>Primeiros rascunhos prontos em segundos.</li></ul></div>
+<div class="box warn" style="margin:0"><span class="bt">Limitações honestas</span>
+<ul><li>A IA pode inventar informações (as chamadas alucinações).</li>
+<li>Automatizar um processo confuso só deixa a confusão mais rápida.</li>
+<li>Planos gratuitos têm limites de uso.</li>
+<li>Integrações quebram quando um app muda.</li>
+<li>Dados pessoais exigem cuidado legal (LGPD, cap. 9).</li></ul></div>
+</div>
+<p style="margin-top:4mm"><span class="fact-tag r">RECOMENDAÇÃO</span> Antes de automatizar, simplifique. Se você não consegue descrever o processo em cinco passos num papel, ele ainda não está pronto para virar automação.</p>
+
+<h2>Como reconhecer uma tarefa automatizável</h2>
+<p>Uma boa candidata à automação costuma ter estas características. Quanto mais itens marcados, maior o potencial:</p>
+<ul class="check">
+<li><strong>É repetitiva:</strong> acontece toda semana ou todo dia.</li>
+<li><strong>Segue um padrão:</strong> os passos são quase sempre os mesmos.</li>
+<li><strong>Tem um gatilho claro:</strong> dá para dizer exatamente quando ela começa.</li>
+<li><strong>Usa ferramentas digitais:</strong> e-mail, planilha, formulário, agenda.</li>
+<li><strong>Custa atenção, não criatividade:</strong> copiar, colar, conferir, avisar.</li>
+<li><strong>O erro tem baixo impacto</strong> ou pode ser revisado antes de causar dano.</li>
+</ul>
+
+<div class="box ex"><span class="bt">Exercício 1 — Inventário de tarefas</span>
+<p>Durante dois dias, anote toda tarefa digital que você repete. Depois, monte uma tabela como a abaixo e dê notas de 1 a 5:</p>
+<table style="margin:2mm 0">
+<thead><tr><th>Tarefa</th><th>Frequência</th><th>Minutos por vez</th><th>Padrão (1–5)</th><th>Risco se errar (1–5)</th></tr></thead>
+<tbody><tr><td>Copiar pedidos do WhatsApp para a planilha</td><td>Diária</td><td>20</td><td>4</td><td>2</td></tr>
+<tr><td>Responder dúvidas sobre horário de funcionamento</td><td>Diária</td><td>10</td><td>5</td><td>1</td></tr>
+<tr><td><i>Sua tarefa…</i></td><td></td><td></td><td></td><td></td></tr></tbody></table>
+<p><b>Como ler o resultado:</b> priorize tarefas frequentes, com padrão alto e risco baixo. Guarde essa lista: ela será a matéria-prima do projeto final no Capítulo 10.</p></div>
+</section>

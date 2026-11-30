@@ -1,0 +1,127 @@
+:root{
+  --navy:#0B1230; --navy2:#141E4A; --blue:#2F6BFF; --cyan:#19B4FF; --purple:#7B3FF2;
+  --ink:#1C2333; --muted:#5B6478; --line:#DCE1EC; --soft:#F3F5FB; --soft2:#EEF0FF;
+}
+@page{
+  size:A4; margin:15mm 16mm 17mm 16mm;
+  @bottom-left{content:"MATHZ  ·  Automação Inteligente"; font:500 7.5pt Inter; color:#8A93A8; letter-spacing:.06em;}
+  @bottom-right{content:counter(page); font:600 8pt Inter; color:#2F6BFF;}
+}
+@page cover{ margin:0; @bottom-left{content:none} @bottom-right{content:none} }
+@page plain{ @bottom-left{content:none} @bottom-right{content:none} }
+*{box-sizing:border-box}
+html{font-family:Inter, "DejaVu Sans", sans-serif; font-size:9.5pt; color:var(--ink); line-height:1.5;
+  -webkit-print-color-adjust:exact; print-color-adjust:exact; hyphens:auto;}
+body{margin:0}
+p{margin:0 0 .62em 0; text-align:justify}
+strong{font-weight:650; color:#121A2E}
+a{color:var(--blue); text-decoration:none; word-break:break-all}
+code{font-family:"DejaVu Sans Mono",monospace; font-size:8.4pt; background:var(--soft2); padding:.05em .3em; border-radius:3px; color:#3A2A8C}
+h2{font:700 13.5pt/1.25 Inter; color:var(--navy); margin:1em 0 .4em; letter-spacing:-.01em; break-after:avoid}
+h2::before{content:""; display:inline-block; width:5px; height:.95em; background:linear-gradient(var(--blue),var(--purple)); margin-right:.45em; vertical-align:-.1em; border-radius:2px}
+h3{font:650 11.3pt/1.3 Inter; color:var(--navy2); margin:1em 0 .35em; break-after:avoid}
+h4{font:650 10pt Inter; color:var(--blue); margin:.8em 0 .25em; text-transform:uppercase; letter-spacing:.05em; break-after:avoid}
+ul,ol{margin:.2em 0 .7em; padding-left:1.25em}
+li{margin:.18em 0}
+li::marker{color:var(--blue); font-weight:700}
+.page-break{break-before:page}
+
+/* ---------- capa ---------- */
+.cover{page:cover; width:210mm; height:297mm; position:relative; overflow:hidden; background:var(--navy); color:#fff}
+.cover svg.bg{position:absolute; inset:0}
+.cover .inner{position:absolute; left:20mm; right:20mm; top:26mm; bottom:22mm; display:flex; flex-direction:column}
+.cover .brand{font:800 13pt Inter; letter-spacing:.42em; color:#fff}
+.cover .brand span{color:var(--cyan)}
+.cover .tag{margin-top:3mm; font:500 8pt Inter; letter-spacing:.25em; color:#9FB2E8; text-transform:uppercase}
+.cover h1{margin:auto 0 0; font:800 40pt/1.02 Inter; letter-spacing:-.02em}
+.cover h1 em{font-style:normal; color:var(--cyan)}
+.cover .sub{margin-top:7mm; font:400 13pt/1.45 Inter; color:#C9D3F2; max-width:150mm}
+.cover .author{margin-top:16mm; display:flex; justify-content:space-between; align-items:flex-end; border-top:1px solid rgba(255,255,255,.18); padding-top:6mm}
+.cover .author b{display:block; font:700 12pt Inter}
+.cover .author small{font:400 8.5pt Inter; color:#9FB2E8; letter-spacing:.06em}
+
+/* ---------- páginas iniciais ---------- */
+.plain{page:plain}
+.front-title{font:800 24pt/1.1 Inter; color:var(--navy); margin:0 0 6mm; letter-spacing:-.02em}
+.kicker{font:700 8pt Inter; letter-spacing:.22em; text-transform:uppercase; color:var(--purple); margin-bottom:2mm}
+.facts{display:grid; grid-template-columns:1fr 1fr; gap:3mm; margin:5mm 0}
+.fact{background:var(--soft); border-radius:6px; padding:3.5mm 4mm}
+.fact b{display:block; font:700 7.5pt Inter; letter-spacing:.14em; text-transform:uppercase; color:var(--blue); margin-bottom:1mm}
+.legend{display:grid; grid-template-columns:repeat(4,1fr); gap:2.5mm; margin-top:3mm}
+.legend div{font-size:8.3pt; padding:2.5mm 3mm; border-radius:5px; line-height:1.35}
+
+.toc{list-style:none; padding:0; margin:4mm 0 0}
+.toc li{display:flex; align-items:baseline; gap:3mm; padding:3.4mm 0; border-bottom:1px solid var(--line); margin:0}
+.toc .n{font:800 10pt Inter; color:var(--blue); width:10mm}
+.toc .t{font:600 10.5pt Inter; color:var(--navy)}
+.toc .t small{display:block; font:400 8.4pt Inter; color:var(--muted); margin-top:.6mm}
+.toc .dots{flex:1; border-bottom:1.5px dotted #B8C0D6; transform:translateY(-1.2mm)}
+.toc .p{font:700 10pt Inter; color:var(--navy)}
+
+/* ---------- abertura de capítulo ---------- */
+.chapter{break-before:page}
+.opener{position:relative; background:var(--navy); color:#fff; border-radius:10px; padding:8mm 10mm 7mm; margin-bottom:5mm; overflow:hidden; min-height:58mm}
+.opener svg{position:absolute; right:-6mm; top:-4mm; width:95mm; height:95mm; opacity:.9}
+.opener .num{font:800 36pt/1 Inter; color:transparent; -webkit-text-stroke:1.3px var(--cyan); letter-spacing:-.02em}
+.opener .lbl{font:700 7.8pt Inter; letter-spacing:.3em; color:#8FA7EA; text-transform:uppercase; margin-top:2mm}
+.opener h1{position:relative; font:800 21pt/1.12 Inter; margin:2.5mm 0 4mm; max-width:125mm; letter-spacing:-.015em}
+.opener .goals{position:relative; font-size:8.8pt; color:#CCD6F5; max-width:135mm; border-top:1px solid rgba(255,255,255,.18); padding-top:3mm; line-height:1.5}
+.opener .goals b{color:#fff; font-weight:700; letter-spacing:.08em; font-size:7.8pt; text-transform:uppercase; margin-right:2mm}
+
+/* ---------- caixas ---------- */
+.box{border-radius:7px; padding:3mm 4mm 2.2mm; margin:3mm 0 3.5mm; break-inside:avoid; font-size:9pt; line-height:1.5}
+.box p{text-align:left}
+.box .bt{display:block; font:800 7.6pt Inter; letter-spacing:.18em; text-transform:uppercase; margin-bottom:1.4mm}
+.box ul,.box ol{margin-bottom:.3em}
+.tip{background:#EAF1FF; border-left:4px solid var(--blue)} .tip .bt{color:var(--blue)}
+.warn{background:#F2ECFF; border-left:4px solid var(--purple)} .warn .bt{color:var(--purple)}
+.case{background:var(--soft); border:1px solid var(--line)} .case .bt{color:#4A5470}
+.case .tagh{display:inline-block; font:700 7pt Inter; letter-spacing:.12em; background:#FFF; border:1px solid #C9CFE0; color:#5B6478; padding:.4mm 2mm; border-radius:20px; margin-left:2mm; vertical-align:1px}
+.ex{border:1.6px dashed var(--blue); background:#fff; break-inside:auto} .ex .bt{color:var(--navy)}
+.fact-tag{display:inline-block; font:700 6.8pt Inter; letter-spacing:.1em; padding:.3mm 1.6mm; border-radius:3px; vertical-align:1px; margin-right:1mm}
+.f{background:#E3EBFF; color:#2443A8} .r{background:#EDE3FF; color:#5A2BC2} .h{background:#ECEFF5; color:#4A5470}
+
+/* ---------- prompt ---------- */
+.prompt{background:var(--navy); color:#E6EBFF; border-radius:7px; padding:3.6mm 4.4mm; margin:3mm 0 2mm; font:400 8.5pt/1.55 "DejaVu Sans Mono",monospace; white-space:pre-wrap; break-inside:avoid; text-align:left}
+.prompt .pl{display:block; font:700 7.2pt Inter; letter-spacing:.2em; color:var(--cyan); margin-bottom:1.6mm; text-transform:uppercase}
+.prompt.bad{background:#2A2F43}
+.prompt.bad .pl{color:#FF9DB0}
+.comment{font-size:9pt; color:#394259; border-left:2px solid var(--line); padding-left:3mm; margin:0 0 4mm}
+pre.code{background:#0F1630; color:#D7E0FF; border-radius:7px; padding:3.5mm 4mm; font:400 7.7pt/1.5 "DejaVu Sans Mono",monospace; white-space:pre-wrap; break-inside:avoid; margin:3mm 0}
+pre.code .c{color:#7F8DB8}
+
+/* ---------- tabelas ---------- */
+table{width:100%; border-collapse:collapse; margin:2.5mm 0 4mm; font-size:8.3pt; line-height:1.4; break-inside:auto}
+thead th{background:var(--navy); color:#fff; font:650 8pt Inter; text-align:left; padding:2.2mm 2.6mm; letter-spacing:.02em}
+thead th:first-child{border-top-left-radius:6px} thead th:last-child{border-top-right-radius:6px}
+td{padding:2mm 2.6mm; border-bottom:1px solid var(--line); vertical-align:top}
+tbody tr:nth-child(even) td{background:#F7F8FC}
+tr{break-inside:avoid}
+td b{color:var(--navy)}
+.cap{font:600 7.8pt Inter; color:var(--muted); margin:-2.5mm 0 4mm; letter-spacing:.02em}
+
+/* ---------- figuras ---------- */
+figure{margin:4mm 0 4.5mm; break-inside:avoid}
+figure svg{width:100%; height:auto; display:block}
+figcaption{font:500 7.9pt Inter; color:var(--muted); margin-top:1.8mm; text-align:center}
+figcaption b{color:var(--blue)}
+
+/* ---------- passo a passo ---------- */
+.steps{counter-reset:s; list-style:none; padding:0}
+.steps>li{counter-increment:s; position:relative; padding:0 0 0 10mm; margin:0 0 2.8mm}
+.steps>li::before{content:counter(s); position:absolute; left:0; top:.1mm; width:6.4mm; height:6.4mm; border-radius:50%; background:linear-gradient(135deg,var(--blue),var(--purple)); color:#fff; font:700 8.5pt/6.4mm Inter; text-align:center}
+.steps>li b.st{display:block; color:var(--navy); font-weight:700}
+
+.two{display:grid; grid-template-columns:1fr 1fr; gap:4mm}
+.check li{list-style:none; position:relative}
+.check{padding-left:6mm}
+.check li::before{content:"☐"; position:absolute; left:-5.5mm; color:var(--blue)}
+.glos dt{font:700 9.6pt Inter; color:var(--navy); margin-top:2.2mm; break-after:avoid}
+.glos dd{margin:0.4mm 0 0 0; font-size:9.2pt; color:#2C3447; text-align:justify}
+.glos{columns:2; column-gap:8mm}
+.glos div{break-inside:avoid}
+.refs li{font-size:8.6pt; margin:1.3mm 0; text-align:left}
+.small{font-size:8.6pt; color:var(--muted)}
+.lead{font-size:11pt; color:#2A3248; line-height:1.6}
+
+h1,h2,h3,h4,.toc,.front-title,td,th{hyphens:manual}

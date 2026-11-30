@@ -1,0 +1,133 @@
+<section class="chapter">
+<div class="opener">{{art:10}}
+<div class="num">10</div><div class="lbl">CAPÍTULO 10</div>
+<h1>Projeto final: sua primeira automação inteligente</h1>
+<div class="goals"><b>Neste capítulo</b> você vai construir, do zero, uma central de agendamentos com Google Forms, Google Sheets, notificação por e-mail e resumo semanal feito com IA, passando pelas oito etapas de um projeto: problema, objetivo, ferramentas, planejamento, construção, testes, correção de erros e documentação.</div>
+</div>
+
+<figure>{{svg:processo}}<figcaption><b>Figura 10.1</b> — As oito etapas do projeto. Use essa mesma sequência em qualquer automação futura.</figcaption></figure>
+
+<h2>Etapa 1 — Identificar um problema real</h2>
+<div class="box case"><span class="bt">Cenário do projeto<span class="tagh">EXEMPLO HIPOTÉTICO</span></span>
+<p>Lia dá aulas particulares de matemática e recebe pedidos de agendamento por mensagem, e-mail e ligações. As informações ficam espalhadas, às vezes ela demora a responder porque não viu a mensagem e, no fim da semana, não sabe dizer quantas aulas foram pedidas, quais horários são mais procurados ou quantos pedidos ficaram sem resposta.</p></div>
+<p>Repare na forma de descrever: <strong>quem</strong> sofre o problema, <strong>onde</strong> ele acontece e <strong>quais consequências</strong> gera. Se você estiver adaptando o projeto para a sua realidade (recomendado), escreva o seu problema nesse formato, usando a lista do Exercício 1.</p>
+
+<h2>Etapa 2 — Definir o objetivo</h2>
+<p>Um bom objetivo é específico e verificável. Para Lia:</p>
+<div class="box tip"><span class="bt">Objetivo da automação</span><p>"Centralizar todos os pedidos de agendamento numa planilha, ser avisada por e-mail com os dados de cada pedido assim que ele chegar e, toda segunda-feira, ter um resumo da semana com quantidade de pedidos, pendências e horários mais procurados."</p></div>
+<p><strong>Critérios de sucesso</strong> (como saberemos que funcionou): (1) 100% dos pedidos de teste aparecem na planilha; (2) cada pedido gera um e-mail com todos os campos; (3) o painel mostra totais corretos; (4) o resumo semanal confere com a planilha.</p>
+<p><strong>Fora do escopo</strong> (de propósito): confirmar o horário automaticamente para o aluno e cobrar. Essas ações envolvem terceiros e ficam com Lia.</p>
+
+<h2>Etapa 3 — Escolher as ferramentas</h2>
+<table>
+<thead><tr><th style="width:24%">Necessidade</th><th>Ferramenta</th><th>Por quê</th><th>Custo</th></tr></thead>
+<tbody>
+<tr><td><b>Coletar pedidos</b></td><td>Google Forms</td><td>Padroniza os dados e valida campos</td><td>Gratuito</td></tr>
+<tr><td><b>Guardar e acompanhar</b></td><td>Google Sheets</td><td>Vínculo nativo com o Forms e fórmulas para o painel</td><td>Gratuito</td></tr>
+<tr><td><b>Avisar com os dados</b></td><td>Apps Script (Nível 2 do cap. 6)</td><td>E-mail com todos os campos, sem plataforma externa</td><td>Gratuito, com cotas</td></tr>
+<tr><td><b>Resumo semanal</b></td><td>Assistente de IA (qualquer um do cap. 3)</td><td>Interpreta os dados e escreve o resumo</td><td>Plano gratuito basta</td></tr>
+</tbody></table>
+<p><span class="fact-tag r">RECOMENDAÇÃO</span> Prefira a solução com menos peças que atende ao objetivo. Cada ferramenta a mais é uma conta, uma permissão e um ponto de falha a mais.</p>
+
+<h2>Etapa 4 — Planejar o workflow</h2>
+<figure>{{svg:projeto}}<figcaption><b>Figura 10.2</b> — Workflow do projeto: entrada pelo formulário, registro e painel na planilha, aviso por e-mail e análise semanal com IA.</figcaption></figure>
+<table>
+<thead><tr><th style="width:8%">#</th><th style="width:26%">Etapa</th><th>Gatilho / quando</th><th>Saída</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Aluno envia pedido</td><td>Preenchimento do formulário</td><td>Nova linha na aba de respostas</td></tr>
+<tr><td>2</td><td>Aviso para Lia</td><td>Ao enviar o formulário (acionador)</td><td>E-mail com todos os campos</td></tr>
+<tr><td>3</td><td>Atualização de status</td><td>Lia responde ao aluno</td><td>Coluna Status preenchida</td></tr>
+<tr><td>4</td><td>Painel</td><td>Contínuo (fórmulas)</td><td>Totais, pendências, próximos 7 dias</td></tr>
+<tr><td>5</td><td>Resumo semanal</td><td>Toda segunda-feira (manual, 5 min)</td><td>Resumo escrito pela IA</td></tr>
+</tbody></table>
+
+<h2>Etapa 5 — Construir o fluxo passo a passo</h2>
+<h3>5.1 O formulário</h3>
+<ol class="steps">
+<li><b class="st">Crie o formulário</b> "Agendamento de aulas" em forms.google.com.</li>
+<li><b class="st">Adicione as perguntas, nesta ordem:</b>Nome (resposta curta, obrigatória) · E-mail para contato (resposta curta, obrigatória, com validação "Texto › E-mail") · Conteúdo da aula (lista suspensa: Ensino Fundamental, Ensino Médio, Pré-vestibular, Outro) · Data preferida (pergunta do tipo Data, obrigatória) · Turno (múltipla escolha: Manhã, Tarde, Noite) · Observações (parágrafo, opcional).</li>
+<li><b class="st">Inclua o aviso de privacidade</b> na descrição do formulário: "Seus dados serão usados apenas para combinar a aula e não serão compartilhados. Para corrigir ou excluir seus dados, responda ao e-mail de contato."</li>
+</ol>
+<h3>5.2 A planilha</h3>
+<ol class="steps" start="4" style="counter-reset:s 3">
+<li><b class="st">Vincule as respostas</b> em <i>Respostas › Vincular ao Planilhas › Criar uma nova planilha</i>. Abra a planilha: a aba se chamará "Respostas ao formulário 1", com as colunas A (Carimbo de data/hora) a G (Observações).</li>
+<li><b class="st">Crie a coluna H "Status"</b> com <i>Inserir › Menu suspenso</i> e as opções Confirmado, Concluído e Cancelado. Célula vazia significa "pendente".</li>
+<li><b class="st">Destaque pendências antigas.</b>Selecione A2:H, crie uma formatação condicional com fórmula personalizada <code>=E($B2&lt;&gt;"";$H2="";HOJE()-$A2&gt;1)</code> e fundo roxo-claro: pedidos sem resposta há mais de um dia ficam visíveis.</li>
+<li><b class="st">Crie a aba "Painel"</b> com estes indicadores (use o nome da aba entre aspas simples):</li>
+</ol>
+<table>
+<thead><tr><th style="width:28%">Indicador</th><th>Fórmula</th></tr></thead>
+<tbody>
+<tr><td><b>Total de pedidos</b></td><td><code>=CONT.VALORES('Respostas ao formulário 1'!B2:B)</code></td></tr>
+<tr><td><b>Pendentes</b></td><td><code>=CONT.VALORES('Respostas ao formulário 1'!B2:B)-CONT.VALORES('Respostas ao formulário 1'!H2:H)</code></td></tr>
+<tr><td><b>Aulas nos próximos 7 dias</b></td><td><code>=CONT.SES('Respostas ao formulário 1'!E2:E;"&gt;="&amp;HOJE();'Respostas ao formulário 1'!E2:E;"&lt;="&amp;HOJE()+7)</code></td></tr>
+<tr><td><b>Pedidos por turno</b></td><td><code>=CONT.SE('Respostas ao formulário 1'!F2:F;"Noite")</code> (repita para Manhã e Tarde)</td></tr>
+<tr><td><b>Lista dos próximos pedidos</b></td><td><code>=CLASSIFICAR(FILTRO('Respostas ao formulário 1'!B2:F;'Respostas ao formulário 1'!E2:E&gt;=HOJE());4;VERDADEIRO)</code></td></tr>
+</tbody></table>
+<h3>5.3 A notificação</h3>
+<ol class="steps" start="8" style="counter-reset:s 7">
+<li><b class="st">Instale o script do Capítulo 6 (Nível 2)</b> nesta planilha, troque o e-mail de destino e o assunto para "Novo pedido de aula". Crie o acionador "Da planilha › Ao enviar o formulário" e autorize.</li>
+</ol>
+<h3>5.4 O resumo semanal com IA</h3>
+<ol class="steps" start="9" style="counter-reset:s 8">
+<li><b class="st">Toda segunda-feira, copie da aba de respostas apenas as colunas</b> Carimbo, Conteúdo, Data preferida, Turno e Status das linhas da semana anterior. Não copie nome nem e-mail: a IA não precisa deles para a análise.</li>
+<li><b class="st">Use o prompt:</b></li>
+</ol>
+<div class="prompt"><span class="pl">Prompt · Resumo semanal de agendamentos</span>Contexto: sou professora particular. Abaixo estão os pedidos de aula da última semana (sem dados pessoais). Colunas: Carimbo;Conteúdo;Data preferida;Turno;Status (vazio = pendente).
+Tarefa: faça um resumo da semana.
+Formato:
+1) Números: total de pedidos, pendentes, confirmados, cancelados.
+2) Turno e conteúdo mais procurados.
+3) Três observações práticas para a próxima semana.
+Restrições: baseie-se só nos dados; mostre a contagem que usou para cada número; se algo não puder ser calculado, diga.
+
+[cole os dados]</div>
+<p class="comment">O pedido para "mostrar a contagem" permite conferir rapidamente com o Painel. Se os números divergirem, vale o da planilha.</p>
+
+<h2>Etapa 6 — Testar a solução</h2>
+<p>Teste com dados fictícios, como "Aluno Teste 1" e um e-mail seu, antes de divulgar o link. Registre cada teste:</p>
+<table>
+<thead><tr><th style="width:8%">ID</th><th>Cenário de teste</th><th>Resultado esperado</th><th style="width:13%">OK?</th></tr></thead>
+<tbody>
+<tr><td>T1</td><td>Envio com todos os campos</td><td>Linha nova + e-mail com 7 campos</td><td>☐</td></tr>
+<tr><td>T2</td><td>Envio sem Observações</td><td>Linha nova; e-mail mostra Observações vazio</td><td>☐</td></tr>
+<tr><td>T3</td><td>E-mail digitado errado (ex.: "lia@")</td><td>Formulário bloqueia o envio</td><td>☐</td></tr>
+<tr><td>T4</td><td>Dois envios em sequência</td><td>Duas linhas, dois e-mails</td><td>☐</td></tr>
+<tr><td>T5</td><td>Status preenchido como Confirmado</td><td>Pendentes diminui em 1 no Painel</td><td>☐</td></tr>
+<tr><td>T6</td><td>Data preferida daqui a 3 dias</td><td>Aparece em "próximos 7 dias" e na lista</td><td>☐</td></tr>
+<tr><td>T7</td><td>Resumo semanal com dados de teste</td><td>Números da IA iguais aos do Painel</td><td>☐</td></tr>
+</tbody></table>
+
+<h2>Etapa 7 — Identificar e corrigir erros</h2>
+<table>
+<thead><tr><th style="width:30%">Sintoma</th><th style="width:33%">Causa provável</th><th>Correção</th></tr></thead>
+<tbody>
+<tr><td>E-mail de aviso não chega</td><td>Acionador não criado, autorização incompleta ou mensagem no spam</td><td>Confira <i>Acionadores</i> e <i>Execuções</i> no Apps Script; procure no spam</td></tr>
+<tr><td>Erro com "namedValues" em Execuções</td><td>A função foi executada pelo botão Executar, sem resposta real</td><td>Teste sempre enviando o formulário</td></tr>
+<tr><td>Fórmula mostra #ERRO!</td><td>Vírgula em vez de ponto e vírgula, ou nome da aba sem aspas simples</td><td>Revise separadores e escreva 'Respostas ao formulário 1'</td></tr>
+<tr><td>Respostas indo para outra aba</td><td>O formulário foi desvinculado e vinculado de novo</td><td>Atualize as fórmulas para a nova aba (ex.: "… 2")</td></tr>
+<tr><td>Datas tratadas como texto</td><td>Localidade da planilha diferente de Brasil</td><td><i>Arquivo › Configurações › Localidade: Brasil</i></td></tr>
+<tr><td>Números do resumo da IA não batem</td><td>A IA contou errado ou recebeu linhas a mais</td><td>Use os números do Painel; peça à IA para refazer com a contagem explícita</td></tr>
+</tbody></table>
+<div class="box warn"><span class="bt">Sobre o e-mail do aluno</span><p>O formulário coleta o e-mail do aluno (ou do responsável, no caso de menores de idade). Apenas Lia deve receber o aviso e ter acesso à planilha. Ao encerrar o atendimento, ela define por quanto tempo mantém os dados.</p></div>
+
+<h2>Etapa 8 — Documentar o resultado</h2>
+<p>Documentação é o que transforma uma automação que "só você entende" em algo que você consegue manter, explicar numa entrevista e mostrar num portfólio. Use este modelo:</p>
+<pre class="code"><span class="c"># Automação: Central de agendamentos de aulas</span>
+Objetivo: centralizar pedidos, avisar por e-mail e gerar resumo semanal.
+Responsável: [seu nome]          Criada em: [data]     Última revisão: [data]
+
+Componentes
+- Formulário: "Agendamento de aulas" (link de edição: [restrito])
+- Planilha: abas "Respostas ao formulário 1" e "Painel"
+- Script: notificarNovaResposta  | acionador: Da planilha › Ao enviar o formulário
+- Prompt do resumo semanal: [colar texto]
+
+Dados pessoais: nome e e-mail do aluno. Acesso: somente [responsável].
+Limites conhecidos: cota de e-mails do Apps Script; resumo da IA deve ser conferido com o Painel.
+Testes realizados: T1–T7 em [data], todos OK.
+Como desligar: excluir o acionador no Apps Script e desativar "Aceitando respostas" no Forms.
+Melhorias futuras: e-mail de confirmação para o aluno; integração com agenda.</pre>
+
+<div class="box ex"><span class="bt">Entrega do projeto</span><p>Para considerar o projeto concluído, você deve ter: (1) o formulário funcionando; (2) a planilha com Status e Painel; (3) a notificação com todos os campos; (4) a tabela de testes preenchida; (5) um resumo semanal gerado e conferido; (6) a documentação acima preenchida. <b>Desafio extra:</b> adapte o projeto para o problema que você listou no Exercício 1, mantendo as oito etapas.</p></div>
+</section>

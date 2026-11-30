@@ -1,0 +1,66 @@
+<section class="chapter">
+<div class="opener">{{art:2}}
+<div class="num">02</div><div class="lbl">CAPÍTULO 02</div>
+<h1>Como a IA pode trabalhar por você</h1>
+<div class="goals"><b>Neste capítulo</b> você vai entender, sem matemática, como os modelos de IA generativa produzem respostas, a diferença entre chatbot, assistente e agente, e por que conferir o que a IA entrega é parte do trabalho.</div>
+</div>
+
+<h2>Como funcionam os modelos de IA generativa</h2>
+<p>Ferramentas como ChatGPT, Claude e Gemini são construídas sobre <strong>modelos de linguagem de grande porte</strong>, conhecidos pela sigla em inglês <strong>LLM</strong> (<em>Large Language Model</em>). Um LLM é um programa treinado com uma quantidade enorme de textos para aprender padrões da linguagem: quais palavras costumam aparecer juntas, como uma explicação é estruturada, como um e-mail formal começa e termina.</p>
+<p>Na prática, quando você escreve uma pergunta, acontece o seguinte:</p>
+<figure>{{svg:llm}}<figcaption><b>Figura 2.1</b> — Visão simplificada: o modelo gera a resposta prevendo um pedaço de texto de cada vez.</figcaption></figure>
+<ol>
+<li><strong>Seu texto vira tokens.</strong> Um <em>token</em> é um pedaço de texto (uma palavra, parte de uma palavra ou um sinal) convertido em números que o modelo consegue processar.</li>
+<li><strong>O modelo calcula o que vem a seguir.</strong> Com base no seu texto e em tudo o que aprendeu no treinamento, ele estima qual é o próximo token mais adequado.</li>
+<li><strong>A resposta é construída aos poucos.</strong> Cada novo token é acrescentado e o processo se repete até a resposta ficar completa.</li>
+</ol>
+<p>Dois conceitos ajudam a entender os limites desse processo:</p>
+<ul>
+<li><strong>Janela de contexto:</strong> é a quantidade de texto que o modelo consegue considerar de uma só vez (sua conversa, os arquivos anexados e a resposta). O que fica fora dela, o modelo simplesmente não "vê".</li>
+<li><strong>Data de corte do treinamento:</strong> o modelo aprendeu com textos até certa data. Para informações recentes, ele precisa de uma ferramenta de busca na web ou de documentos que você fornece.</li>
+</ul>
+<div class="box warn"><span class="bt">O ponto mais importante</span><p>Um LLM não consulta um "banco de verdades". Ele gera o texto mais provável para aquele contexto. Na maioria das vezes, isso resulta em respostas úteis e corretas, mas, às vezes, produz frases convincentes que estão erradas. Esse fenômeno é chamado de <b>alucinação</b>. Ele não é um defeito raro de uma marca específica: é uma característica da tecnologia.</p></div>
+
+<h2>Chatbots, assistentes e agentes</h2>
+<p>Esses três termos costumam ser usados como sinônimos, mas descrevem níveis diferentes de autonomia. Entender a diferença ajuda você a escolher a ferramenta certa e a dosar a supervisão.</p>
+<figure>{{svg:spectrum}}<figcaption><b>Figura 2.2</b> — Quanto mais a IA age sozinha, mais importante fica definir limites e revisar.</figcaption></figure>
+<table>
+<thead><tr><th style="width:16%">Tipo</th><th>O que faz</th><th>Exemplo de uso</th><th style="width:22%">Quem executa a ação final</th></tr></thead>
+<tbody>
+<tr><td><b>Chatbot</b></td><td>Conversa e responde dentro da janela de chat.</td><td>Tirar uma dúvida, pedir um resumo de um texto colado.</td><td>Você (copia, cola, envia).</td></tr>
+<tr><td><b>Assistente</b></td><td>Conversa e, quando você pede, usa recursos extras: busca na web, leitura de arquivos, conexão com apps.</td><td>"Leia este PDF e monte uma tabela com os prazos."</td><td>Você, com base no material preparado.</td></tr>
+<tr><td><b>Agente</b></td><td>Recebe um objetivo, divide em etapas, usa ferramentas e verifica os resultados até concluir.</td><td>"Organize as respostas do formulário desta semana e prepare um relatório."</td><td>O agente executa; você define limites e aprova o que for sensível.</td></tr>
+</tbody></table>
+<p>O Capítulo 8 aprofunda os agentes. Por enquanto, guarde a ideia: <strong>quanto mais autonomia, mais importante é a supervisão</strong>.</p>
+
+<h2>IA como apoio à produtividade</h2>
+<p>A maneira mais segura de começar é usar a IA como uma colaboradora de "primeiro rascunho". Ela entrega 70% a 80% do caminho; você ajusta, confere e decide. Esse modelo funciona bem para quatro famílias de tarefas:</p>
+<div class="two">
+<div><h4>Escrever</h4><p>E-mails, mensagens, descrições de produto, legendas, roteiros, relatórios.</p>
+<h4>Resumir</h4><p>Atas de reunião, artigos longos, contratos (para leitura, não para parecer jurídico), conversas.</p></div>
+<div><h4>Organizar</h4><p>Transformar anotações soltas em listas, tabelas, cronogramas e checklists.</p>
+<h4>Analisar</h4><p>Comparar opções, encontrar padrões em respostas de clientes, sugerir categorias para dados.</p></div>
+</div>
+
+<h2>Exemplos de uso pessoal e profissional</h2>
+<table>
+<thead><tr><th style="width:50%">Uso pessoal</th><th>Uso profissional</th></tr></thead>
+<tbody>
+<tr><td>Montar um cardápio semanal com lista de compras a partir do que já existe na geladeira.</td><td>Transformar a gravação transcrita de uma reunião em ata com responsáveis e prazos.</td></tr>
+<tr><td>Criar um cronograma de estudos para uma prova, com revisões espaçadas.</td><td>Classificar comentários de clientes em "elogio", "reclamação" e "sugestão".</td></tr>
+<tr><td>Comparar dois planos de celular colando as condições de cada um.</td><td>Redigir respostas-padrão para as dúvidas mais frequentes do atendimento.</td></tr>
+<tr><td>Revisar um currículo e adaptar a apresentação para uma vaga.</td><td>Criar a primeira versão de um procedimento operacional (POP) a partir de anotações.</td></tr>
+</tbody></table>
+
+<h2>Cuidados com respostas incorretas</h2>
+<p>Como a IA pode errar com confiança, adote estes hábitos desde o primeiro dia:</p>
+<ol class="steps">
+<li><b class="st">Desconfie de números, datas, nomes e citações.</b>São os tipos de informação mais sujeitos a alucinação. Confira na fonte original.</li>
+<li><b class="st">Peça as fontes, e abra as fontes.</b>Se a ferramenta tem busca na web, peça os links. Um link inexistente ou que não diz o que a IA afirmou é sinal vermelho.</li>
+<li><b class="st">Forneça o material em vez de perguntar "de cabeça".</b>Resumir um documento que você anexou é bem mais confiável do que perguntar sobre um assunto sem fornecer base.</li>
+<li><b class="st">Peça para a IA dizer quando não sabe.</b>Inclua no pedido: "se a informação não estiver no texto, responda 'não encontrado'".</li>
+<li><b class="st">Revise antes de enviar a terceiros.</b>Tudo que sai em seu nome (para um cliente, chefe ou professor) passa pelos seus olhos.</li>
+</ol>
+<div class="box ex"><span class="bt">Exercício 2 — Teste de confiabilidade</span>
+<p>Escolha um assunto que você domina (seu curso, seu trabalho, um hobby). Faça à IA três perguntas específicas sobre ele, incluindo uma que exija um número ou uma data. Anote: (1) o que estava correto, (2) o que estava impreciso, (3) o que estava errado. Depois, repita uma das perguntas colando um texto confiável como base e compare as respostas. Esse exercício calibra sua intuição sobre quando confiar e quando conferir.</p></div>
+</section>

@@ -1,0 +1,97 @@
+<section class="chapter">
+<div class="opener">{{art:9}}
+<div class="num">09</div><div class="lbl">CAPÍTULO 09</div>
+<h1>Segurança, privacidade e responsabilidade</h1>
+<div class="goals"><b>Neste capítulo</b> você vai aprender a proteger dados pessoais e informações confidenciais ao usar IA e automação, entender o básico da LGPD, controlar permissões de integrações e lidar com erros e alucinações de forma responsável.</div>
+</div>
+
+<p>Automação multiplica a velocidade de tudo, inclusive dos erros e vazamentos. Uma planilha compartilhada por engano, um formulário que coleta dados demais ou um prompt com a lista completa de clientes podem causar danos reais a pessoas reais. Este capítulo não substitui orientação jurídica, mas dá a você o mapa mínimo para trabalhar com responsabilidade.</p>
+
+<h2>Proteção de dados pessoais</h2>
+<p><strong>Dado pessoal</strong> é qualquer informação relacionada a uma pessoa identificada ou identificável: nome, CPF, telefone, e-mail, endereço, foto, placa de carro, histórico de compras. <strong>Dado pessoal sensível</strong> é uma categoria que exige proteção extra: origem racial ou étnica, convicção religiosa, opinião política, filiação a sindicato ou organização de caráter religioso, filosófico ou político, dados de saúde ou vida sexual, dados genéticos ou biométricos.</p>
+<p>Ao usar IA, a pergunta-chave é: <strong>esta tarefa precisa mesmo desses dados?</strong> Na maioria das vezes, não. Para resumir reclamações, a IA não precisa do nome nem do telefone do cliente; para montar a lista de produção, não precisa do endereço.</p>
+<table>
+<thead><tr><th style="width:30%">Técnica</th><th>Como aplicar</th></tr></thead>
+<tbody>
+<tr><td><b>Minimização</b></td><td>Envie para a IA só as colunas necessárias. Apague o resto da cópia.</td></tr>
+<tr><td><b>Pseudonimização</b></td><td>Troque nomes por códigos (C001, C002) e mantenha a tabela de correspondência só com você.</td></tr>
+<tr><td><b>Agregação</b></td><td>Em vez de linhas individuais, envie totais ("12 pedidos de bolo de chocolate").</td></tr>
+<tr><td><b>Exclusão periódica</b></td><td>Defina por quanto tempo guarda os dados e apague o que não for mais necessário.</td></tr>
+</tbody></table>
+
+<h2>Introdução à LGPD</h2>
+<p>A <strong>Lei Geral de Proteção de Dados Pessoais (LGPD)</strong>, Lei nº 13.709, de 14 de agosto de 2018, regula o tratamento de dados pessoais no Brasil, inclusive em meios digitais. <strong>Tratamento</strong> é praticamente qualquer operação com dados: coletar, armazenar, consultar, compartilhar, apagar. A fiscalização cabe à <strong>Autoridade Nacional de Proteção de Dados (ANPD)</strong>, criada pela Lei nº 13.853/2019.</p>
+<h3>Os papéis</h3>
+<ul>
+<li><strong>Titular:</strong> a pessoa a quem os dados se referem (seu cliente, seu aluno).</li>
+<li><strong>Controlador:</strong> quem decide sobre o tratamento (ex.: o dono do negócio que criou o formulário).</li>
+<li><strong>Operador:</strong> quem trata os dados em nome do controlador (ex.: um prestador de serviço contratado).</li>
+</ul>
+<h3>Princípios que você deve conhecer</h3>
+<p>A lei lista princípios (art. 6º), entre eles: <strong>finalidade</strong> (usar os dados para um propósito legítimo e informado), <strong>necessidade</strong> (coletar o mínimo necessário), <strong>transparência</strong> (informar claramente o que é feito), <strong>segurança</strong> e <strong>prevenção</strong> (medidas para evitar acessos indevidos e incidentes) e <strong>responsabilização</strong> (conseguir demonstrar que cumpre a lei).</p>
+<h3>Bases legais e direitos</h3>
+<p>Todo tratamento precisa de uma <strong>base legal</strong> prevista na lei (art. 7º), como o consentimento do titular, a execução de um contrato a pedido dele ou o cumprimento de obrigação legal. Os titulares têm direitos (art. 18), como confirmar se seus dados são tratados, acessá-los, corrigi-los, pedir eliminação nos casos previstos e revogar o consentimento.</p>
+<div class="box tip"><span class="bt">Na prática, para pequenos negócios</span><ul>
+<li>No formulário, diga em uma frase para que os dados serão usados.</li>
+<li>Para enviar promoções, peça uma autorização separada (caixa de seleção não marcada por padrão).</li>
+<li>Restrinja o compartilhamento da planilha e revise quem tem acesso.</li>
+<li>Tenha um canal para a pessoa pedir correção ou exclusão dos dados.</li>
+<li>A ANPD publicou regulamento específico para agentes de tratamento de pequeno porte (Resolução CD/ANPD nº 2/2022) e guias orientativos gratuitos em gov.br/anpd.</li></ul></div>
+<p class="small">A LGPD não se aplica ao tratamento feito por pessoa física para fins exclusivamente particulares e não econômicos (art. 4º, I). Mas, assim que os dados são usados num negócio, mesmo pequeno ou informal, a lei passa a valer. Em caso de dúvida, procure orientação profissional.</p>
+
+<h2>Informações confidenciais</h2>
+<p>Além dos dados pessoais, existem informações confidenciais do negócio ou do empregador: estratégias, contratos, códigos, senhas, dados financeiros, documentos internos. Antes de colar qualquer coisa numa ferramenta de IA:</p>
+<ol>
+<li><strong>Verifique a política da sua empresa ou instituição</strong> sobre uso de IA. Muitas têm regras próprias.</li>
+<li><strong>Leia as configurações de privacidade da ferramenta.</strong> Os assistentes oferecem controles sobre histórico e sobre o uso das conversas para melhorar os modelos; planos empresariais costumam ter termos diferentes dos planos pessoais. Confira na central de ajuda da ferramenta que você usa.</li>
+<li><strong>Nunca cole senhas, chaves de acesso (tokens/API keys), números de cartão ou documentos de identidade.</strong></li>
+</ol>
+
+<h2>Riscos de integrações externas</h2>
+<p>Cada integração é uma porta. Ao conectar sua conta Google ao Make, Zapier ou a um complemento de planilha, você concede permissões que continuam valendo até serem revogadas. Riscos comuns:</p>
+<ul>
+<li><strong>Permissões amplas demais:</strong> um complemento que pede acesso a "todos os arquivos do Drive" para fazer algo que precisaria de uma única planilha.</li>
+<li><strong>Dados trafegando por terceiros:</strong> ao passar por uma plataforma de automação, os dados ficam sujeitos também às políticas dela.</li>
+<li><strong>Automações esquecidas:</strong> fluxos antigos que continuam rodando, enviando dados para lugares que ninguém acompanha mais.</li>
+<li><strong>Complementos de origem duvidosa:</strong> sem avaliações, sem política de privacidade clara ou com desenvolvedor desconhecido.</li>
+</ul>
+
+<h2>Controle de permissões</h2>
+<ol class="steps">
+<li><b class="st">Leia a tela de autorização</b> antes de clicar em "Permitir". Se a permissão parecer desproporcional, não conceda.</li>
+<li><b class="st">Revise acessos periodicamente.</b>Na sua Conta Google, a área de segurança lista os apps e serviços de terceiros conectados; remova o que não usa mais.</li>
+<li><b class="st">Use o compartilhamento mínimo.</b>Planilhas com dados pessoais: "Restrito", com acesso só para pessoas específicas. Evite "Qualquer pessoa com o link".</li>
+<li><b class="st">Ative a verificação em duas etapas</b> nas contas que concentram suas automações (Google, plataforma de automação, assistente de IA).</li>
+<li><b class="st">Documente suas automações</b> (o que fazem, que contas usam, quem tem acesso). O Capítulo 10 traz um modelo.</li>
+</ol>
+
+<h2>Erros e alucinações da IA</h2>
+<p>Como visto no Capítulo 2, a IA pode gerar informações falsas com aparência de verdade. Em automações, o risco é maior, porque o erro pode seguir adiante sem ninguém ler. Estratégias de mitigação:</p>
+<table>
+<thead><tr><th style="width:34%">Risco</th><th>Mitigação</th></tr></thead>
+<tbody>
+<tr><td>Inventar dados ao extrair informações</td><td>Regra "não informado" no prompt + conferência por amostragem</td></tr>
+<tr><td>Classificar errado</td><td>Categorias fechadas, exemplos no prompt e revisão humana dos casos "Alta urgência"</td></tr>
+<tr><td>Responder cliente com informação falsa</td><td>Base de informações oficiais no prompt e aprovação humana antes do envio</td></tr>
+<tr><td>Citar fontes inexistentes</td><td>Abrir todos os links; descartar o que não puder ser verificado</td></tr>
+<tr><td>Cálculos incorretos</td><td>Fazer contas na planilha, com fórmulas, e não na conversa com a IA</td></tr>
+</tbody></table>
+
+<h2>Boas práticas de segurança</h2>
+<div class="two">
+<ul class="check">
+<li>Colete e envie apenas os dados necessários.</li>
+<li>Pseudonimize antes de usar IA.</li>
+<li>Restrinja o compartilhamento de planilhas.</li>
+<li>Use verificação em duas etapas.</li>
+<li>Revise apps conectados a cada trimestre.</li>
+</ul>
+<ul class="check">
+<li>Exija aprovação humana para ações irreversíveis.</li>
+<li>Nunca cole senhas e chaves em prompts.</li>
+<li>Desconfie de instruções dentro de conteúdos externos.</li>
+<li>Desligue automações que não usa mais.</li>
+<li>Documente cada automação.</li>
+</ul></div>
+<div class="box ex"><span class="bt">Exercício 9 — Auditoria rápida</span><p>Abra a área de segurança da sua Conta Google e liste os apps de terceiros com acesso. Para cada um, responda: ainda uso? O acesso é proporcional? Remova o que não fizer sentido. Depois, revise o compartilhamento de todas as planilhas que contêm dados de outras pessoas.</p></div>
+</section>

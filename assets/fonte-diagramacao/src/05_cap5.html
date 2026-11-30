@@ -1,0 +1,81 @@
+<section class="chapter">
+<div class="opener">{{art:5}}
+<div class="num">05</div><div class="lbl">CAPÍTULO 05</div>
+<h1>Automatizando tarefas do dia a dia</h1>
+<div class="goals"><b>Neste capítulo</b> você vai montar sete automações pessoais e profissionais, cada uma com o problema, o passo a passo e o resultado esperado, usando um assistente de IA, Google Sheets e recursos nativos das ferramentas que você já usa.</div>
+</div>
+
+<p>Os exemplos a seguir foram escolhidos por três critérios: funcionam com ferramentas gratuitas, podem ser reproduzidos em menos de 30 minutos e ensinam um padrão que você vai reaproveitar. Alguns são "semiautomáticos" (a IA faz o trabalho pesado e você aciona); outros rodam sozinhos. Começar pelo semiautomático é a forma mais segura de aprender.</p>
+<div class="box tip"><span class="bt">Fórmulas em português</span><p>Com o Google Sheets configurado em português do Brasil (<i>Arquivo › Configurações › Localidade: Brasil</i>), as funções têm nomes em português (HOJE, SE, CONT.SE) e os argumentos são separados por <b>ponto e vírgula</b>. Todas as fórmulas deste capítulo seguem esse padrão.</p></div>
+
+<h2>1. Organização de tarefas</h2>
+<p><strong>Problema:</strong> tarefas espalhadas em papel, mensagens e memória. <strong>Solução:</strong> uma planilha-quadro com prioridade calculada e destaque visual de atrasos, mais a IA para transformar a bagunça inicial em lista.</p>
+<ol class="steps">
+<li><b class="st">Despeje tudo na IA.</b>Cole suas anotações soltas e use: <code>Transforme estas anotações em tarefas. Formato: Tarefa;Prazo (dd/mm/aaaa ou "sem prazo");Importante (S/N);Urgente (S/N). Uma tarefa por linha, sem comentários.</code></li>
+<li><b class="st">Monte a planilha.</b>Crie as colunas A: Tarefa, B: Prazo, C: Importante, D: Urgente, E: Prioridade, F: Status. Cole o resultado na coluna A e use <i>Dados › Dividir texto em colunas</i>, com separador ponto e vírgula.</li>
+<li><b class="st">Calcule a prioridade.</b>Em E2: <code>=SE(E(C2="S";D2="S");"1-Fazer agora";SE(C2="S";"2-Agendar";SE(D2="S";"3-Delegar";"4-Eliminar?")))</code> e arraste para baixo. É a lógica da matriz de Eisenhower (importância × urgência).</li>
+<li><b class="st">Destaque atrasos.</b>Selecione a coluna B, abra <i>Formatar › Formatação condicional</i>, escolha "A fórmula personalizada é" e use <code>=E(B2&lt;HOJE();$F2&lt;&gt;"Feito")</code> com fundo roxo-claro.</li>
+<li><b class="st">Ordene.</b>Use <i>Dados › Classificar intervalo</i> pela coluna E.</li>
+</ol>
+<p><strong>Resultado esperado:</strong> uma lista única, ordenada, em que tarefas atrasadas aparecem destacadas automaticamente todos os dias, sem você recalcular nada.</p>
+
+<h2>2. Resumo de documentos</h2>
+<p><strong>Problema:</strong> documentos longos (atas, editais, manuais) que você precisa transformar em ação. <strong>Solução:</strong> um roteiro fixo de leitura assistida.</p>
+<ol class="steps">
+<li><b class="st">Anexe o arquivo</b> ao assistente de IA (ou cole o texto). Evite documentos com dados pessoais de terceiros sem necessidade.</li>
+<li><b class="st">Use o Prompt 3 do Capítulo 4</b> ("Resumo de documento orientado à ação").</li>
+<li><b class="st">Confira três itens por amostragem</b> na coluna "trecho que comprova", procurando o trecho no original com Ctrl+F.</li>
+<li><b class="st">Guarde o resultado</b> numa pasta "Resumos" com a data no nome do arquivo.</li>
+</ol>
+<div class="box warn"><span class="bt">Limite importante</span><p>Resumo de contrato ou documento legal feito por IA serve para <b>entender</b> o texto, não para decidir. Em questões jurídicas, financeiras ou de saúde, use o resumo como preparação para conversar com um profissional.</p></div>
+
+<h2>3. Organização de informações</h2>
+<p><strong>Problema:</strong> informação útil espalhada em prints, links e anotações (ex.: pesquisa de fornecedores, opções de cursos). <strong>Solução:</strong> uma "tabela comparativa sob demanda".</p>
+<div class="prompt"><span class="pl">Prompt · Comparativo</span>Organize as informações abaixo sobre [assunto] numa tabela comparativa.
+Colunas: Opção | Preço informado | Prazo | Prós | Contras | Fonte (link ou "anotação").
+Não acrescente dados que não estejam no material. Ao final, liste em 3 tópicos o que falta pesquisar para decidir.
+
+[cole as anotações, textos e links]</div>
+<p><strong>Resultado esperado:</strong> uma tabela pronta para colar no Sheets e uma lista objetiva do que ainda precisa ser confirmado, o que evita decisões baseadas em lacunas preenchidas pela IA.</p>
+
+<h2>4. E-mails e mensagens</h2>
+<p><strong>Problema:</strong> as mesmas respostas digitadas várias vezes por semana. <strong>Solução:</strong> combinar respostas-padrão geradas com IA e recursos nativos do seu e-mail.</p>
+<ol class="steps">
+<li><b class="st">Liste as 5 a 10 mensagens que você mais repete</b> (confirmação de horário, envio de orçamento, cobrança gentil, agradecimento).</li>
+<li><b class="st">Gere as versões com o Prompt 4</b> do Capítulo 4, informando seu tom e os dados oficiais.</li>
+<li><b class="st">Salve como modelos.</b>No Gmail, ative os modelos em <i>Configurações › Ver todas as configurações › Avançado › Modelos</i>. Depois, ao escrever um e-mail, use o menu de três pontos › Modelos › Salvar rascunho como modelo. Em aplicativos de mensagem, use o recurso de respostas rápidas quando disponível.</li>
+<li><b class="st">Crie filtros para organizar a entrada.</b>No Gmail, a busca avançada permite "Criar filtro" para aplicar marcadores automaticamente (ex.: e-mails de um fornecedor recebem o marcador "Fornecedores").</li>
+</ol>
+<p><span class="fact-tag r">RECOMENDAÇÃO</span> Mantenha campos variáveis visíveis, como <b>[NOME]</b> e <b>[DATA]</b>, para não enviar um modelo com dados de outra pessoa.</p>
+
+<h2>5. Planejamento de estudos</h2>
+<p><strong>Problema:</strong> muito conteúdo, pouco tempo e nenhuma revisão. <strong>Solução:</strong> um cronograma gerado por IA e controlado numa planilha com progresso automático.</p>
+<div class="prompt"><span class="pl">Prompt · Cronograma de estudos</span>Contexto: vou estudar [matéria/prova] e tenho [X] horas por dia, de [dias da semana], até [data].
+Conteúdos: [lista de tópicos, de preferência copiados do edital ou ementa].
+Tarefa: monte um cronograma com revisões espaçadas (rever cada tópico 1, 7 e 30 dias após estudá-lo, quando couber no prazo).
+Formato: Data;Tópico;Tipo (Estudo/Revisão/Exercícios);Duração em minutos
+Restrições: não ultrapasse as horas diárias; reserve a última semana para exercícios e revisão geral.</div>
+<p>Cole o resultado no Sheets, divida em colunas e acrescente a coluna E: Concluído (caixa de seleção, via <i>Inserir › Caixa de seleção</i>). Para acompanhar o progresso, use em outra célula: <code>=CONT.SE(E2:E200;VERDADEIRO)/CONT.VALORES(A2:A200)</code> formatada como porcentagem.</p>
+
+<h2>6. Controle de compromissos</h2>
+<p><strong>Problema:</strong> vencimentos e compromissos que não estão numa agenda (renovação de documentos, mensalidades, prazos de entrega). <strong>Solução:</strong> uma planilha de prazos com alerta visual, e a agenda para lembretes.</p>
+<ol class="steps">
+<li><b class="st">Crie a planilha</b> com A: Compromisso, B: Data, C: Situação.</li>
+<li><b class="st">Calcule a situação</b> em C2: <code>=SE(B2="";"";SE(B2&lt;HOJE();"Vencido";SE(B2-HOJE()&lt;=7;"Vence em até 7 dias";"Em dia")))</code></li>
+<li><b class="st">Pinte por situação</b> com formatação condicional ("O texto contém › Vencido").</li>
+<li><b class="st">Leve o essencial para a agenda.</b>No Google Agenda, crie eventos com notificação (por exemplo, 1 dia antes) e repetição mensal ou anual para o que é recorrente.</li>
+</ol>
+<p><strong>Resultado esperado:</strong> a planilha mostra o panorama; a agenda garante o aviso no celular. O Capítulo 6 mostra como enviar e-mails automáticos quando você quiser ir além.</p>
+
+<h2>7. Organização de dados</h2>
+<p><strong>Problema:</strong> listas bagunçadas, com nomes escritos de jeitos diferentes, duplicados e categorias inconsistentes. <strong>Solução:</strong> IA para padronizar, planilha para contar e conferir.</p>
+<ol class="steps">
+<li><b class="st">Padronize com IA.</b><code>Padronize esta lista: nomes com iniciais maiúsculas, cidades sem abreviação, categorias apenas entre [A, B, C]. Mantenha a mesma ordem e a mesma quantidade de linhas. Formato: Nome;Cidade;Categoria</code></li>
+<li><b class="st">Confira a contagem.</b>A lista devolvida deve ter o mesmo número de linhas da original. Compare com <code>=CONT.VALORES(A:A)</code> nas duas versões.</li>
+<li><b class="st">Remova duplicados</b> em <i>Dados › Limpeza de dados › Remover cópias</i>.</li>
+<li><b class="st">Resuma.</b>Para contar por categoria: <code>=CONT.SE(C:C;"A")</code>; para listar valores únicos: <code>=ÚNICO(B2:B)</code>.</li>
+</ol>
+<div class="box warn"><span class="bt">Atenção com dados pessoais</span><p>Listas de clientes, alunos ou pacientes contêm dados pessoais. Antes de colar numa ferramenta de IA, remova o que não for necessário para a tarefa (CPF, telefone, endereço) ou substitua por códigos. Detalhes no Capítulo 9.</p></div>
+
+<div class="box ex"><span class="bt">Exercício 5 — Sua primeira semana automatizada</span><p>Escolha <b>duas</b> das sete automações e implemente-as hoje. Use-as por uma semana e anote: quantas vezes usou, quanto tempo levava antes e depois (estimativa sua) e o que precisou corrigir. Essa medição, feita por você, vale mais do que qualquer promessa genérica de produtividade.</p></div>
+</section>

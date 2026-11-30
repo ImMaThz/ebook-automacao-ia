@@ -1,0 +1,75 @@
+<section class="chapter">
+<div class="opener">{{art:7}}
+<div class="num">07</div><div class="lbl">CAPÍTULO 07</div>
+<h1>IA aplicada aos negócios</h1>
+<div class="goals"><b>Neste capítulo</b> você vai ver como pequenos negócios podem aplicar IA e automação em atendimento, pedidos, cadastro de clientes, gestão de informações, rotina administrativa e marketing, e acompanhar três estudos de caso hipotéticos do início ao fim.</div>
+</div>
+
+<p>Pequenos negócios têm uma vantagem: processos curtos e decisões rápidas. Uma automação simples, bem escolhida, pode tirar da rotina do dono justamente as tarefas que mais interrompem o dia. O segredo é começar por <strong>um</strong> processo, medir e só depois expandir.</p>
+
+<h2>Pequenos comércios</h2>
+<p>Em lojas, confeitarias, salões e oficinas, a maior parte do trabalho repetitivo está em três lugares: responder perguntas iguais, anotar pedidos e lembrar de compromissos. A combinação mais acessível é <strong>formulário + planilha + respostas-padrão geradas por IA</strong>, que não exige nenhuma assinatura paga para começar.</p>
+
+<h2>Atendimento ao cliente</h2>
+<ul>
+<li><strong>Base de respostas:</strong> use o Prompt 4 (Capítulo 4) para criar respostas oficiais para as 10 perguntas mais frequentes. Guarde num documento compartilhado com a equipe.</li>
+<li><strong>Triagem:</strong> use o Prompt 2 para classificar mensagens acumuladas por categoria e urgência, e atenda primeiro o que é urgente.</li>
+<li><strong>Regra de encaminhamento:</strong> defina por escrito o que sempre vai para um humano: reclamação sobre pedido pago, pedido de reembolso, qualquer caso de saúde ou segurança.</li>
+</ul>
+<div class="box warn"><span class="bt">Chatbot respondendo sozinho?</span><p>Colocar uma IA respondendo clientes automaticamente, sem revisão, é um passo avançado. A IA pode prometer prazos, descontos ou condições que você não oferece. <span class="fact-tag r">RECOMENDAÇÃO</span> Comece com a IA sugerindo respostas que um humano aprova. Automatize o envio só para perguntas de baixo risco (horário, endereço) e com textos já validados.</p></div>
+
+<h2>Controle de pedidos</h2>
+<p>O padrão é o mesmo do tutorial do Capítulo 6: o pedido entra por um formulário (preenchido pelo cliente ou por quem atende), cai numa planilha com coluna de status e gera um aviso. A IA entra em dois pontos: transformar pedidos recebidos em texto livre em linhas organizadas (Prompt 1) e preparar um resumo do dia para a produção.</p>
+<figure>{{svg:pedidos}}<figcaption><b>Figura 7.1</b> — Fluxo de pedidos com planilha central e IA como apoio.</figcaption></figure>
+<p>Colunas sugeridas para a planilha de pedidos: Data do pedido, Cliente (código ou primeiro nome), Produto, Quantidade, Data de entrega, Forma de pagamento, Pago (S/N), Status (Novo, Em produção, Pronto, Entregue).</p>
+
+<h2>Cadastro de clientes</h2>
+<p>Um cadastro organizado permite atender melhor e evita perder contatos. Boas práticas:</p>
+<ul>
+<li>Colete <strong>só o necessário</strong> para a finalidade (ex.: nome e telefone para avisar sobre a entrega). Dados a mais significam mais risco e mais responsabilidade.</li>
+<li>Explique no formulário <strong>para que</strong> os dados serão usados e peça consentimento quando for enviar promoções.</li>
+<li>Use um código de cliente (C001, C002…) para trabalhar com IA sem expor nomes e telefones.</li>
+<li>Restrinja o compartilhamento da planilha a quem realmente precisa.</li>
+</ul>
+
+<h2>Gestão de informações</h2>
+<p>Manuais, procedimentos, preços e políticas costumam morar na cabeça do dono. Com IA, você pode transformar áudios transcritos e anotações em <strong>procedimentos operacionais padrão</strong> (POPs): documentos curtos com o passo a passo de cada tarefa. Peça: "Transforme estas anotações num POP com objetivo, materiais, passos numerados e erros comuns". Revise e salve numa pasta compartilhada.</p>
+
+<h2>Organização financeira administrativa</h2>
+<p>A IA ajuda a organizar, não a decidir. Usos seguros:</p>
+<ul>
+<li>Categorizar uma lista de despesas exportada do banco em categorias definidas por você.</li>
+<li>Montar a estrutura de uma planilha de fluxo de caixa (entradas, saídas, saldo) com fórmulas de soma por mês.</li>
+<li>Criar um calendário de vencimentos (aluguel, fornecedores, impostos) com a planilha de prazos do Capítulo 5.</li>
+</ul>
+<div class="box warn"><span class="bt">Limite</span><p>Não cole extratos completos, números de conta ou dados de cartão numa IA. Remova identificadores antes. Para decisões tributárias, contratuais ou de investimento, consulte um contador ou profissional habilitado: a IA pode errar regras e valores.</p></div>
+
+<h2>Marketing e produção de conteúdo</h2>
+<p>Aqui a IA rende muito como geradora de rascunhos: ideias de posts, legendas, roteiros curtos de vídeo, descrições de produto e calendário editorial. Para não soar genérico, forneça <strong>contexto real</strong>: público, diferenciais verdadeiros, tom de voz e exemplos de posts que funcionaram. E revise tudo: a IA pode exagerar benefícios ou "inventar" características do produto, o que pode gerar problemas com clientes e com a legislação de defesa do consumidor.</p>
+<div class="prompt"><span class="pl">Prompt · Calendário editorial</span>Contexto: [negócio], público [descrição], tom [ex.: próximo e bem-humorado]. Diferenciais reais: [liste]. Não invente características que não estejam nesta lista.
+Tarefa: crie um calendário de 12 posts para as próximas 4 semanas (3 por semana).
+Formato: Data sugerida;Tema;Formato (foto, carrossel, vídeo curto);Legenda até 300 caracteres;Chamada para ação</div>
+
+<h2>Estudos de caso</h2>
+<p>Os três casos a seguir são <strong>exemplos hipotéticos</strong>, criados para fins didáticos. Pessoas, negócios e situações são fictícios. Eles mostram o raciocínio de implementação e não representam resultados garantidos.</p>
+
+<div class="box case"><span class="bt">Caso 1 · Confeitaria "Doce Ponto"<span class="tagh">EXEMPLO HIPOTÉTICO</span></span>
+<p><b>Situação:</b> a dona recebe encomendas por mensagem, anota num caderno e já esqueceu pedidos em semanas movimentadas.</p>
+<p><b>Solução:</b> (1) formulário de encomenda com produto, sabor, data de retirada e forma de pagamento; (2) planilha vinculada com coluna Status e formatação que destaca retiradas nos próximos 2 dias; (3) aviso por e-mail com os dados do pedido (Nível 2 do Capítulo 6); (4) toda manhã, ela exporta os pedidos do dia (sem telefones) e pede à IA uma lista de produção agrupada por produto.</p>
+<p><b>Cuidados:</b> mensagens que chegam fora do formulário continuam existindo; ela mesma preenche o formulário nesses casos para manter tudo num lugar só.</p>
+<p><b>O que medir:</b> pedidos esquecidos por mês e tempo gasto organizando a produção, comparando antes e depois.</p></div>
+
+<div class="box case"><span class="bt">Caso 2 · Oficina de bicicletas "Pedal Certo"<span class="tagh">EXEMPLO HIPOTÉTICO</span></span>
+<p><b>Situação:</b> muitas perguntas repetidas (preço de revisão, prazo, se precisa agendar) tomam o tempo do mecânico.</p>
+<p><b>Solução:</b> (1) com o Prompt 4, o dono cria 12 respostas-padrão baseadas na tabela oficial de serviços; (2) salva como respostas rápidas no aplicativo de mensagens; (3) cria um formulário de agendamento enviado como link nas respostas; (4) no fim do dia, cola as mensagens recebidas (sem nomes) e usa o Prompt 2 para descobrir as dúvidas mais comuns e melhorar as respostas.</p>
+<p><b>Cuidados:</b> preços mudam; a tabela oficial é revisada todo mês e as respostas são atualizadas junto.</p>
+<p><b>O que medir:</b> número de mensagens que precisaram de resposta personalizada por semana.</p></div>
+
+<div class="box case"><span class="bt">Caso 3 · Consultora autônoma de RH "Talento+"<span class="tagh">EXEMPLO HIPOTÉTICO</span></span>
+<p><b>Situação:</b> ela recebe inscrições para workshops por e-mail e perde tempo montando listas, enviando confirmações e coletando avaliações.</p>
+<p><b>Solução:</b> (1) formulário de inscrição com aceite sobre o uso dos dados; (2) Zap de dois passos no plano gratuito do Zapier: nova resposta → e-mail de confirmação para a pessoa inscrita; (3) formulário de avaliação pós-evento; (4) a IA resume as avaliações (sem identificar participantes) em pontos fortes, pontos de melhoria e citações anônimas.</p>
+<p><b>Cuidados:</b> ela calculou o volume: dois workshops por mês com cerca de 30 inscrições cabem nas 100 tarefas mensais do plano Free. Se o volume crescer, reavaliará.</p>
+<p><b>O que medir:</b> tempo de preparação de cada evento e taxa de respostas da avaliação.</p></div>
+
+<div class="box ex"><span class="bt">Exercício 7 — Seu estudo de caso</span><p>Escreva o seu próprio caso no mesmo formato: Situação, Solução (em etapas numeradas), Cuidados e O que medir. Pode ser de um negócio real que você conhece (com autorização) ou da sua rotina de estudos e trabalho. Esse texto já é uma peça de portfólio.</p></div>
+</section>
