@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="assets/capa.png" alt="Capa do e-book Automação Inteligente: Trabalhe Menos com IA" width="320">
-</p>
-
 <h1 align="center">Automação Inteligente: Trabalhe Menos com IA</h1>
 <p align="center"><b>Como usar ferramentas de Inteligência Artificial para automatizar tarefas e processos do dia a dia.</b><br>
 E-book educacional · <b>MATHZ</b> · por Matheus Candido</p>
